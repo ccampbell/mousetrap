@@ -87,6 +87,15 @@ describe('Mousetrap.bind', function () {
       }
     });
 
+    it('recognizes the mousetrap class across HTML whitespace', function() {
+      var input = document.createElement('input');
+      var trap = new Mousetrap(document);
+      input.className = 'editor\tmousetrap\nactive';
+      expect(trap.stopCallback({}, input)).to.equal(false);
+      input.className = 'editor\tmousetrap-extra';
+      expect(trap.stopCallback({}, input)).to.equal(true);
+    });
+
     it('z key does not fire when inside an input element in an open shadow dom', function() {
       var spy = sinon.spy();
 

@@ -974,7 +974,7 @@
         var self = this;
 
         // if the element has the class "mousetrap" then no need to stop
-        if ((' ' + element.className + ' ').indexOf(' mousetrap ') > -1) {
+        if (/(^|[ \t\n\f\r])mousetrap([ \t\n\f\r]|$)/.test(element.className)) {
             return false;
         }
 
